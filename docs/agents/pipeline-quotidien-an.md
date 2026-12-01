@@ -134,6 +134,12 @@ rigueur que le travail fait pour les issues
    taxonomie n'émerge qu'empiriquement (`CONTEXT.md`). Si aucun sous-thème
    existant ne convient clairement, marquer ce dossier en doute
    (`sous-theme-incertain`, Étape 7) plutôt que de trancher.
+   Le classement ne dépend que du sujet du dossier : le profil du vote
+   (unanime, partagé, clivé) n'est jamais un critère de classement ni de
+   doute, et le champ `type` (`clivant`/`consensuel`) d'un sous-thème ne
+   doit pas servir à écarter un sous-thème dont le sujet convient (décision
+   de Thomas du 2026-12-01, PR #186 : DLR5L17N55071, voté à 91-0-7, gardé
+   dans `fermete-penale`).
 
 **Dossiers en attente** (cf. Étape 1) : ne pas créer leur fiche ni les
 classer sur la branche du jour, même si leurs scrutins sont nouveaux ou
