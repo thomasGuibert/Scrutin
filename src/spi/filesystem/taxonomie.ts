@@ -557,6 +557,11 @@ const TAXONOMIE: ThemeRacine[] = [
             type: "consensuel",
           },
           {
+            slug: "protection-animale",
+            nom: "Protection animale et lutte contre la maltraitance",
+            type: "consensuel",
+          },
+          {
             slug: "souverainete-alimentaire-renouvellement-generations",
             nom: "Souveraineté alimentaire et renouvellement des générations agricoles",
             type: "consensuel",
