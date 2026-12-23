@@ -4,6 +4,8 @@ import { Breadcrumb, type BreadcrumbItem } from "@/app/_components/Breadcrumb";
 import { ComparaisonGroupes } from "@/app/_components/ComparaisonGroupes";
 import { ResultatBadge } from "@/app/_components/ResultatBadge";
 import { ScrutinBrief } from "@/app/_components/ScrutinBrief";
+import { Terme } from "@/app/_components/Terme";
+import { TexteGlossaire } from "@/app/_components/TexteGlossaire";
 import {
   comparerGroupes,
   explicationsVoteRepository,
@@ -20,6 +22,7 @@ import {
   lienScrutinAN,
   notePrisesDeParole,
 } from "@/domain/scrutin";
+import { trouverEntreeGlossaire } from "@/domain/glossaire";
 
 export function generateStaticParams() {
   return [{ uid: "VTANR5L17V6993" }, { uid: "VTANR5L17V6994" }];
@@ -74,8 +77,12 @@ export default async function ScrutinPage({
     <main>
       <Breadcrumb items={fil} />
       <div className="node-header">
-        <span className="dossier-tag">Scrutin</span>
-        <h1 className="page-title">{titreScrutin}</h1>
+        <span className="dossier-tag">
+          <Terme entree={trouverEntreeGlossaire("scrutin")}>Scrutin</Terme>
+        </span>
+        <h1 className="page-title">
+          <TexteGlossaire texte={titreScrutin} />
+        </h1>
       </div>
       <p className="node-date">{formaterDateScrutin(scrutin.date)}</p>
 
@@ -104,7 +111,9 @@ export default async function ScrutinPage({
             <span className="decompte-value">{scrutin.decompte.contre}</span>
           </span>
           <span className="decompte-item">
-            <span className="brief-label">Abstentions</span>
+            <span className="brief-label">
+              <Terme entree={trouverEntreeGlossaire("abstention")}>Abstentions</Terme>
+            </span>
             <span className="decompte-value">
               {scrutin.decompte.abstentions}
             </span>
@@ -118,7 +127,7 @@ export default async function ScrutinPage({
       {prisesDeParole && (
         <div className="prises-parole">
           <span className="brief-label">Prises de parole</span>
-          {prisesDeParole}
+          <TexteGlossaire texte={prisesDeParole} />
         </div>
       )}
 
