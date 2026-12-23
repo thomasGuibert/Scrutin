@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExplicationsVoteTable } from "@/app/_components/ExplicationsVoteTable";
+import { TexteGlossaire } from "@/app/_components/TexteGlossaire";
 import type {
   FicheScrutin,
   FicheScrutinEffetAttendu,
@@ -33,7 +34,7 @@ export function ScrutinBrief({
     return (
       <div className="dossier-brief">
         <p className="branch-placeholder brief-pas-de-donnees">
-          {fiche.message}
+          <TexteGlossaire texte={fiche.message} />
           {fiche.dossier && (
             <>
               {" "}Consultez la{" "}
@@ -46,7 +47,7 @@ export function ScrutinBrief({
         </p>
         <div className="brief-resultat">
           <span className="brief-label">Résultat</span>
-          {fiche.resultat}
+          <TexteGlossaire texte={fiche.resultat} />
         </div>
       </div>
     );
@@ -57,20 +58,20 @@ export function ScrutinBrief({
       <div className="dossier-brief brief-block">
         <div>
           <span className="brief-label">Contexte</span>
-          {fiche.contexte}
+          <TexteGlossaire texte={fiche.contexte} />
         </div>
         <div>
           <span className="brief-label">Action</span>
-          {fiche.action}
+          <TexteGlossaire texte={fiche.action} />
         </div>
         <div>
           <span className="brief-label">Résultat attendu</span>
-          {fiche.resultatAttendu}
+          <TexteGlossaire texte={fiche.resultatAttendu} />
         </div>
         <ExplicationsVoteTable explicationsParGroupe={fiche.explicationsParGroupe} />
         <div className="brief-resultat">
           <span className="brief-label">Résultat</span>
-          {fiche.resultat}
+          <TexteGlossaire texte={fiche.resultat} />
         </div>
       </div>
     );
@@ -80,22 +81,22 @@ export function ScrutinBrief({
     <div className="dossier-brief">
       <div>
         <span className="brief-label">Contexte</span>
-        {fiche.contexte}
+        <TexteGlossaire texte={fiche.contexte} />
       </div>
       <div>
         <span className="brief-label">Action</span>
-        {fiche.action}
+        <TexteGlossaire texte={fiche.action} />
       </div>
       <div>
         {"resultatAttendu" in fiche ? (
           <>
             <span className="brief-label">Résultat attendu</span>
-            {fiche.resultatAttendu}
+            <TexteGlossaire texte={fiche.resultatAttendu} />
           </>
         ) : (
           <>
             <span className="brief-label">Résultat</span>
-            {fiche.resultat}
+            <TexteGlossaire texte={fiche.resultat} />
           </>
         )}
       </div>

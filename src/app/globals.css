@@ -997,3 +997,76 @@ table.cmp-table {
     gap: 0.8rem 1rem;
   }
 }
+
+/* Info-bulle du vocabulaire parlementaire (Terme, src/domain/glossaire.ts) :
+   terme souligné en pointillé, définition courte et lien Wikipédia au
+   survol, au focus clavier ou au toucher. */
+.terme {
+  position: relative;
+  display: inline;
+}
+
+.terme-mot {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: help;
+  border-radius: 2px;
+}
+
+.terme-mot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.terme-bulle {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.6rem 0.75rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease, visibility 0.12s;
+}
+
+/* Pont invisible entre le terme et la bulle : la souris peut descendre
+   jusqu'au lien sans que la bulle se referme. */
+.terme-bulle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.45rem;
+  height: 0.45rem;
+}
+
+.terme:hover .terme-bulle,
+.terme:focus-within .terme-bulle {
+  visibility: visible;
+  opacity: 1;
+}
+
+.terme-bulle a {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}

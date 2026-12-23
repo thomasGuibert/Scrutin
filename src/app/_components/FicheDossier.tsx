@@ -1,3 +1,4 @@
+import { TexteGlossaire } from "@/app/_components/TexteGlossaire";
 import type { FicheDossier as TypeFicheDossier } from "@/domain/dossier";
 
 // Résumé Contexte / Action / Résultat attendu d'un dossier (cf. CONTEXT.md).
@@ -7,15 +8,15 @@ export function FicheDossier({ fiche }: { fiche: TypeFicheDossier }) {
     <div className="dossier-brief">
       <div>
         <span className="brief-label">Contexte</span>
-        {fiche.contexte}
+        <TexteGlossaire texte={fiche.contexte} />
       </div>
       <div>
         <span className="brief-label">Action</span>
-        {fiche.action}
+        <TexteGlossaire texte={fiche.action} />
       </div>
       <div>
         <span className="brief-label">Résultat attendu</span>
-        {fiche.resultatAttendu}
+        <TexteGlossaire texte={fiche.resultatAttendu} />
       </div>
     </div>
   );
