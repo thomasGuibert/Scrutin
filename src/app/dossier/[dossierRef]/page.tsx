@@ -5,6 +5,7 @@ import { ComparaisonGroupes } from "@/app/_components/ComparaisonGroupes";
 import { DossierViewTracker } from "@/app/_components/DossierViewTracker";
 import { FicheDossier } from "@/app/_components/FicheDossier";
 import { ResultatBadge } from "@/app/_components/ResultatBadge";
+import { TexteGlossaire } from "@/app/_components/TexteGlossaire";
 import {
   agregerPositionsDossiers,
   dossierRepository,
@@ -103,7 +104,9 @@ export default async function DossierPage({
       <Breadcrumb items={fil} />
       <div className="node-header">
         <span className="dossier-tag">Dossier</span>
-        <h1 className="page-title">{dossier.titre}</h1>
+        <h1 className="page-title">
+          <TexteGlossaire texte={dossier.titre} />
+        </h1>
         {resultatDossier && <ResultatBadge resultat={resultatDossier} />}
       </div>
       {scrutinDecisif && (
