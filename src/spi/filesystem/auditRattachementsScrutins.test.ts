@@ -28,6 +28,36 @@ const DOSSIERS_ZIP_PATH = path.join(
 );
 const CONTENT_DOSSIERS_DIR = path.join(process.cwd(), "content/dossiers");
 
+// Erreurs connues de l'index de l'AN, vérifiées une par une : notre
+// rattachement est le bon, c'est le voteRef de Dossiers_Legislatifs.json.zip
+// qui figure dans le mauvais dossier. Une exception ne couvre que le couple
+// exact (notre dossierRef, dossierRef déclaré à tort par l'AN) : tout autre
+// désaccord sur le même scrutin reste signalé. N'ajouter une entrée
+// qu'après décision humaine ; la retirer quand l'AN corrige son export.
+const ERREURS_CONNUES_INDEX_AN: Record<
+  string,
+  { dossierRef: string; dossierRefErroneAN: string }
+> = {
+  // PR #188, cas 4 : amendement n° 10 de M. Martineau à l'article premier de
+  // la PPL rénovation énergétique (DLR5L17N55184, cf. titre et export
+  // Scrutins), listé par l'AN dans la PPL filière cinématographique.
+  VTANR5L17V10396: {
+    dossierRef: "DLR5L17N55184",
+    dossierRefErroneAN: "DLR5L16N48687",
+  },
+};
+
+function estErreurConnueIndexAN(
+  uid: string,
+  dossierRef: string,
+  canonique: string
+): boolean {
+  const erreur = ERREURS_CONNUES_INDEX_AN[uid];
+  return (
+    erreur?.dossierRef === dossierRef && erreur.dossierRefErroneAN === canonique
+  );
+}
+
 type ActeLegislatif = {
   "@xsi:type"?: string;
   voteRefs?: { voteRef?: string | string[] } | null;
@@ -106,7 +136,11 @@ describe("audit des rattachements scrutin -> dossier sur les dossiers classés",
       const scrutins = await scrutinRepository.getByDossierRef(dossierRef);
       for (const scrutin of scrutins) {
         const canonique = indexCanonique.get(scrutin.uid);
-        if (canonique && canonique !== dossierRef) {
+        if (
+          canonique &&
+          canonique !== dossierRef &&
+          !estErreurConnueIndexAN(scrutin.uid, dossierRef, canonique)
+        ) {
           desaccords.push(
             `${scrutin.uid} : rattaché à ${dossierRef}, mais l'AN le référence dans ${canonique} — "${scrutin.titre.slice(0, 90)}"`
           );
